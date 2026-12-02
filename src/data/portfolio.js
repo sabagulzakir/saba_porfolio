@@ -1,18 +1,14 @@
 export const personalInfo = {
   name: "Saba",
   fullName: "Saba Gul Zakir",
-  title: "Software Developer",
-  typingRoles: [
-    "Computer Science Student",
-    "Machine Learning Researcher",
-    "Deep Learning Developer",
-    "AI & Computer Vision",
-  ],
+  title: "AI & Machine Learning Engineer | Medical Imaging | Cybersecurity",
+  typingRoles: ["Medical Imaging", "Cybersecurity", "Machine Learning"],
   intro:
-    "Computer Science student at Kohsar University Murree. I work on machine learning, medical imaging, and applied AI — with research abstracts published at GSTMC-26.",
+    "AI and machine learning student in Rawalpindi, focused on medical imaging and cybersecurity. I published four research abstracts at GSTMC-26, including a 3rd-position paper on explainable IoT cyberattack detection, and completed internships in AI/ML, software quality assurance, and front-end development.",
   email: "sabagulzakir786@gmail.com",
-  location: "Murree, Pakistan",
-  profileImage: "/saba.jpeg",
+  location: "Rawalpindi, Pakistan",
+  resume: "/resume.pdf",
+  initials: "SG",
   social: {
     github: "https://github.com/sabagulzakir",
     linkedin:
@@ -22,38 +18,19 @@ export const personalInfo = {
 };
 
 export const about = {
-  bio: "I'm a Computer Science student at Kohsar University Murree (2023–present). My work covers deep learning for medical images, machine learning on clinical and security data, and web development. I presented four research abstracts at GSTMC-26, including a 3rd-position paper on explainable IoT cyberattack detection.",
-  education: {
-    degree: "Bachelor of Science in Computer Science",
-    university: "Kohsar University Murree",
-    period: "2023 — Present",
-    gpa: "3.72",
-  },
-  careerGoals:
-    "Finish my degree, extend this research into fuller papers and open-source projects, and join a team where I can apply machine learning and software engineering to real products.",
-  personalSkills: [
-    "Problem Solving",
-    "Team Collaboration",
-    "Time Management",
-    "Technical Writing",
-    "Debugging",
-    "Self-directed Learning",
+  bio: "I work on machine learning for medical images and on security problems such as IoT attack detection and phishing URLs. Alongside published research at GSTMC-26, I have built academic and internship projects in classification, object detection, and applied machine learning, and I volunteer in youth and school awareness programs.",
+  focus: [
+    "Medical imaging and deep learning",
+    "Cybersecurity and applied machine learning",
+    "Research abstracts published at GSTMC-26",
+  ],
+  softSkills: [
+    "Leadership",
+    "Public speaking",
+    "Teamwork",
+    "Community engagement",
   ],
 };
-
-export const skills = [
-  { name: "C++ Programming", level: 85, category: "Programming" },
-  { name: "JavaScript", level: 85, category: "Programming" },
-  { name: "Machine Learning", level: 82, category: "AI & ML" },
-  { name: "Artificial Intelligence", level: 80, category: "AI & ML" },
-  { name: "Deep Learning", level: 82, category: "AI & ML" },
-  { name: "Computer Vision", level: 80, category: "AI & ML" },
-  { name: "Natural Language Processing (NLP)", level: 74, category: "AI & ML" },
-  { name: "Data Science & Analytics", level: 78, category: "Data" },
-  { name: "Web Development", level: 84, category: "Development" },
-  { name: "Frontend & Backend Development", level: 80, category: "Development" },
-  { name: "Database Management (MongoDB, SQL)", level: 82, category: "Development" },
-];
 
 export const research = [
   {
@@ -117,156 +94,263 @@ export const research = [
   },
 ];
 
-export const projects = [
+const placeholder = "https://github.com/sabagulzakir";
+
+export const projectGroups = [
   {
-    id: 6,
-    title: "Skin Cancer (Melanoma) Detection using EfficientNet",
-    description:
-      "Fine-tuned a pretrained EfficientNet-B0 on HAM10000 dermoscopy images to classify 7 skin lesion types. Used class-weighting and augmentation for imbalance, and evaluated with macro F1 and a confusion matrix.",
-    image:
-      "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop",
-    technologies: ["EfficientNet-B0", "HAM10000", "Transfer Learning"],
-    github: "https://github.com/sabagulzakir",
-    demo: null,
-    icon: "scan",
+    id: "academic",
+    label: "Academic / ML",
+    projects: [
+      {
+        id: "breast-cancer",
+        title: "Breast Cancer Prediction Using Machine Learning",
+        description:
+          "Developed ML models using Logistic Regression, Random Forest, and SVM to classify tumors as benign or malignant. Performed data preprocessing, feature selection, and model evaluation to compare performance.",
+        technologies: ["Logistic Regression", "Random Forest", "SVM"],
+        github: placeholder,
+        demo: placeholder,
+        icon: "heart-pulse",
+      },
+      {
+        id: "diabetes",
+        title: "Diabetes Prediction and Risk Factor Analysis",
+        description:
+          "Built predictive models using Decision Trees, Random Forest, and Logistic Regression to identify diabetes risk. Analyzed glucose, BMI, age, and blood pressure and their relationship with diabetes.",
+        technologies: ["Decision Trees", "Random Forest", "Logistic Regression"],
+        github: placeholder,
+        demo: placeholder,
+        icon: "activity",
+      },
+    ],
   },
   {
-    id: 7,
-    title: "Chest X-Ray Pneumonia and COVID-19 Detection with Grad-CAM",
-    description:
-      "Built a DenseNet121 transfer-learning pipeline to classify chest X-rays into Normal, Pneumonia, and COVID-19. Grad-CAM heatmaps show the regions driving each prediction for clinical interpretability.",
-    image:
-      "https://images.unsplash.com/photo-1516549655169-df83a0774514?w=600&h=400&fit=crop",
-    technologies: ["DenseNet121", "Grad-CAM", "Computer Vision"],
-    github: "https://github.com/sabagulzakir",
-    demo: null,
-    icon: "activity",
+    id: "internship",
+    label: "Internship · Ezitech",
+    projects: [
+      {
+        id: "yolov5",
+        title: "Real-time Object Detection using YOLOv5",
+        description:
+          "Internship project on real-time object detection with YOLOv5.",
+        technologies: ["YOLOv5"],
+        github: placeholder,
+        demo: placeholder,
+        icon: "scan",
+      },
+      {
+        id: "recipe",
+        title: "AI-Powered Desktop Recipe Assistant",
+        description:
+          "Desktop assistant that uses AI to help with recipes, built during the Ezitech internship.",
+        technologies: ["AI"],
+        github: placeholder,
+        demo: placeholder,
+        icon: "utensils",
+      },
+      {
+        id: "cyber-abuse",
+        title: "Cyber Abuse Detection",
+        description:
+          "Machine learning project focused on detecting cyber abuse, completed at Ezitech.",
+        technologies: ["Cyber Abuse"],
+        github: placeholder,
+        demo: placeholder,
+        icon: "shield",
+      },
+      {
+        id: "roman-urdu",
+        title: "ML for Roman Urdu",
+        description:
+          "Applied machine learning to Roman Urdu as part of the Ezitech internship.",
+        technologies: ["Roman Urdu"],
+        github: placeholder,
+        demo: placeholder,
+        icon: "languages",
+      },
+      {
+        id: "rice",
+        title: "Rice Plant Disease Detection",
+        description:
+          "Detection project for rice plant disease, built during the Ezitech internship.",
+        technologies: ["Rice Plant Disease"],
+        github: placeholder,
+        demo: placeholder,
+        icon: "leaf",
+      },
+    ],
   },
   {
-    id: 8,
-    title: "Brain Tumor Segmentation using U-Net",
-    description:
-      "Implemented a U-Net to segment tumor regions from MRI slices (BraTS / Kaggle LGG). Evaluated with Dice coefficient and IoU — a segmentation follow-up to the ResNet50 classification study.",
-    image:
-      "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&h=400&fit=crop",
-    technologies: ["U-Net", "MRI", "Dice / IoU"],
-    github: "https://github.com/sabagulzakir",
-    demo: null,
-    icon: "brain",
-  },
-  {
-    id: 9,
-    title: "Heart Disease Prediction and Feature Importance",
-    description:
-      "Trained Logistic Regression, Random Forest, and XGBoost on the UCI/Cleveland heart disease dataset. Used SHAP to explain how cholesterol, chest pain type, age, and max heart rate drive risk.",
-    image:
-      "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?w=600&h=400&fit=crop",
-    technologies: ["XGBoost", "SHAP", "UCI Cleveland"],
-    github: "https://github.com/sabagulzakir",
-    demo: null,
-    icon: "heart",
-  },
-  {
-    id: 10,
-    title: "Chronic Kidney Disease Prediction",
-    description:
-      "Built SVM, Random Forest, and KNN classifiers on clinical lab data, with missing-value imputation and feature selection. Compared models using ROC-AUC, precision, and recall.",
-    image:
-      "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=600&h=400&fit=crop",
-    technologies: ["SVM", "Random Forest", "ROC-AUC"],
-    github: "https://github.com/sabagulzakir",
-    demo: null,
-    icon: "droplets",
-  },
-  {
-    id: 1,
-    title: "Bank Management System",
-    description:
-      "Desktop application for managing customer accounts, transactions, and basic banking operations.",
-    image:
-      "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&h=400&fit=crop",
-    technologies: ["C++", "File I/O", "OOP"],
-    github: "https://github.com/sabagulzakir",
-    demo: null,
-    icon: "landmark",
-  },
-  {
-    id: 2,
-    title: "2048 Game in SFML",
-    description:
-      "2048 puzzle game with score tracking and keyboard controls, built with SFML in C++.",
-    image:
-      "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&h=400&fit=crop",
-    technologies: ["C++", "SFML", "Game Dev"],
-    github: "https://github.com/sabagulzakir",
-    demo: null,
-    icon: "gamepad2",
-  },
-  {
-    id: 3,
-    title: "Sports Club Database",
-    description:
-      "Database design and SQL implementation for club members, events, and registrations.",
-    image:
-      "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&h=400&fit=crop",
-    technologies: ["SQL", "MySQL", "ER Diagrams"],
-    github: "https://github.com/sabagulzakir",
-    demo: null,
-    icon: "database",
-  },
-  {
-    id: 4,
-    title: "Binary to Decimal Converter",
-    description:
-      "Web tool to convert between binary, decimal, hexadecimal, and octal with input validation.",
-    image:
-      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&h=400&fit=crop",
-    technologies: ["JavaScript", "HTML", "CSS"],
-    github: "https://github.com/sabagulzakir",
-    demo: null,
-    icon: "binary",
-  },
-  {
-    id: 5,
-    title: "AI Healthcare Workflow System",
-    description:
-      "Course project exploring workflow steps for healthcare scheduling and patient data handling.",
-    image:
-      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=600&h=400&fit=crop",
-    technologies: ["Python", "React", "ML Basics"],
-    github: "https://github.com/sabagulzakir",
-    demo: null,
-    icon: "heart-pulse",
+    id: "upcoming",
+    label: "Upcoming",
+    projects: [
+      {
+        id: "unet",
+        title: "U-Net Brain Tumor Segmentation",
+        description: "Upcoming project on brain tumor segmentation with U-Net.",
+        technologies: ["U-Net"],
+        github: placeholder,
+        demo: placeholder,
+        icon: "brain",
+        upcoming: true,
+      },
+      {
+        id: "gradcam",
+        title: "Chest X-ray Grad-CAM",
+        description: "Upcoming chest X-ray project using Grad-CAM for visual explanations.",
+        technologies: ["Grad-CAM"],
+        github: placeholder,
+        demo: placeholder,
+        icon: "scan",
+        upcoming: true,
+      },
+      {
+        id: "retinopathy",
+        title: "Diabetic Retinopathy Grading",
+        description: "Upcoming project on grading diabetic retinopathy from retinal images.",
+        technologies: ["Diabetic Retinopathy"],
+        github: placeholder,
+        demo: placeholder,
+        icon: "eye",
+        upcoming: true,
+      },
+      {
+        id: "iot-anomaly",
+        title: "Healthcare IoT Anomaly Detection",
+        description: "Upcoming project on anomaly detection for healthcare IoT data.",
+        technologies: ["Healthcare IoT"],
+        github: placeholder,
+        demo: placeholder,
+        icon: "wifi",
+        upcoming: true,
+      },
+    ],
   },
 ];
 
-export const timeline = [
-  {
-    id: 2,
-    type: "research",
-    title: "Four research abstracts",
-    organization: "GSTMC-26",
-    period: "2026",
-    description:
-      "Abstracts on ResNet50 brain-tumor classification, explainable IoT attack detection (3rd position), phishing URL detection, and a review of CNNs, Vision Transformers, and hybrid models in medical imaging.",
-  },
+export const experience = [
   {
     id: 1,
-    type: "education",
-    title: "B.S. Computer Science",
-    organization: "Kohsar University Murree",
-    period: "2023 — Present",
-    description:
-      "Studying data structures, programming, databases, machine learning, and software engineering.",
+    role: "AI & Machine Learning Intern",
+    organization: "Ezitech Institute, Rawalpindi",
+    period: "Feb 2026 — May 2026",
+    badge: "Very Good",
+    points: [
+      "Completed a 3-month internship in AI and Machine Learning.",
+      "Built and deployed 5 projects: Real-time Object Detection using YOLOv5, AI-Powered Desktop Recipe Assistant, Cyber Abuse Detection, ML for Roman Urdu, and Rice Plant Disease Detection.",
+      "Recognized for punctuality, strong work ethic, and high-quality work with a Very Good performance rating.",
+    ],
+  },
+  {
+    id: 2,
+    role: "Software Quality Assurance Intern",
+    organization: "DevelopersHub Corporation",
+    period: "Mar 2026 — Apr 2026",
+    badge: "Best Award",
+    points: [
+      "Completed a 6-week SQA internship and received a Best Award for exceptional performance and strong technical skills.",
+      "Gained hands-on experience in QA processes, testing, and software quality standards.",
+    ],
+  },
+  {
+    id: 3,
+    role: "Front End Development Intern",
+    organization: "DevelopersHub Corporation",
+    period: "Mar 2026 — Apr 2026",
+    badge: "Best Award",
+    points: [
+      "Completed a 6-week Front End Development internship and was awarded Best Award for exceptional performance.",
+      "Developed responsive web interfaces and strengthened skills in HTML, CSS, JavaScript, and modern web development.",
+    ],
+  },
+];
+
+export const leadership = [
+  {
+    id: 1,
+    role: "Thematic Lead (ISA)",
+    organization: "Green Youth Movement (GYM)",
+    points: [
+      "Currently serving in a leadership role supporting organizational coordination, team management, and youth engagement activities.",
+      "Contributing to environmental awareness campaigns, community initiatives, and youth-led sustainability projects.",
+      "Assisting in planning and organizing activities that promote environmental responsibility among students and young people.",
+    ],
+  },
+  {
+    id: 2,
+    role: "Volunteer, School Training & Awareness",
+    organization: "TAYAR Initiative",
+    points: [
+      "Deliver educational and awareness-based training sessions in schools.",
+      "Visit schools to train students and promote awareness through interactive learning activities.",
+      "Contribute to student development by supporting practical training sessions and educational initiatives.",
+    ],
+  },
+];
+
+export const skillGroups = [
+  {
+    category: "Machine Learning / Deep Learning",
+    items: [
+      "Python",
+      "TensorFlow/Keras",
+      "PyTorch",
+      "scikit-learn",
+      "XGBoost",
+      "CNNs",
+      "Transfer Learning",
+      "YOLOv5",
+      "Explainable AI",
+    ],
+  },
+  {
+    category: "Medical Imaging",
+    items: ["MRI classification", "Vision Transformers", "Hybrid CNN-Transformer models"],
+  },
+  {
+    category: "Cybersecurity & Data",
+    items: ["IoT attack detection", "Phishing detection", "pandas", "NumPy"],
+  },
+  {
+    category: "Web & QA",
+    items: ["HTML", "CSS", "JavaScript", "Software testing", "QA processes"],
+  },
+  {
+    category: "Soft skills",
+    items: ["Leadership", "Public speaking", "Teamwork", "Community engagement"],
+  },
+];
+
+export const awards = [
+  {
+    id: 1,
+    title: "3rd Position, GSTMC-26",
+    detail: "IoT Cyberattack Detection research",
+  },
+  {
+    id: 2,
+    title: "Best Award, DevelopersHub",
+    detail: "Software Quality Assurance",
+  },
+  {
+    id: 3,
+    title: "Best Award, DevelopersHub",
+    detail: "Front End Development",
+  },
+  {
+    id: 4,
+    title: "Very Good performance rating",
+    detail: "Ezitech internship",
   },
 ];
 
 export const navLinks = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
   { id: "research", label: "Research" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
+  { id: "leadership", label: "Leadership" },
+  { id: "skills", label: "Skills" },
+  { id: "awards", label: "Awards" },
   { id: "contact", label: "Contact" },
 ];

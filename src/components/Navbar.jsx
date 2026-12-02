@@ -44,12 +44,12 @@ export default function Navbar({ activeSection }) {
           <span className="text-accent-teal">.</span>
         </motion.a>
 
-        <ul className="hidden items-center gap-0.5 lg:flex">
+        <ul className="hidden items-center gap-0.5 xl:flex">
           {navLinks.map((link) => (
             <li key={link.id}>
               <button
                 onClick={() => scrollTo(link.id)}
-                className={`relative rounded-lg px-2.5 py-2 text-sm font-medium transition-colors xl:px-3.5 ${
+                className={`relative rounded-lg px-2 py-2 text-xs font-medium transition-colors 2xl:px-2.5 2xl:text-sm ${
                   activeSection === link.id
                     ? "text-accent-teal"
                     : "text-gray-400 hover:text-white"
@@ -79,7 +79,7 @@ export default function Navbar({ activeSection }) {
 
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="rounded-xl p-2.5 text-gray-400 transition-colors hover:bg-white/10 lg:hidden"
+            className="rounded-xl p-2.5 text-gray-400 transition-colors hover:bg-white/10 xl:hidden"
             aria-label="Toggle menu"
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -93,7 +93,7 @@ export default function Navbar({ activeSection }) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="glass mx-4 mt-2 overflow-hidden rounded-2xl lg:hidden"
+            className="glass mx-4 mt-2 overflow-hidden rounded-2xl xl:hidden"
           >
             <ul className="flex flex-col p-4">
               {navLinks.map((link) => (

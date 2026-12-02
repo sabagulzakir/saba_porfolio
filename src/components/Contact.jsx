@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, MapPin, Send } from "lucide-react";
+import { Download, Mail, MapPin, Send } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "./ui/SocialIcons";
 import { personalInfo } from "../data/portfolio";
 import SectionTitle from "./ui/SectionTitle";
@@ -117,6 +117,18 @@ export default function Contact() {
                 )}
               </motion.div>
             ))}
+
+            <motion.a
+              href={personalInfo.resume}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              whileHover={{ scale: 1.02 }}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent-blue to-accent-teal px-5 py-3 text-sm font-semibold text-white"
+            >
+              <Download size={18} />
+              Download Resume
+            </motion.a>
 
             <motion.div
               initial={{ opacity: 0 }}

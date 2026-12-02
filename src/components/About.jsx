@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { GraduationCap, Target, Sparkles } from "lucide-react";
+import { Scan, Shield, Users } from "lucide-react";
 import { about } from "../data/portfolio";
 import SectionTitle from "./ui/SectionTitle";
 import GlassCard from "./ui/GlassCard";
@@ -22,60 +22,52 @@ export default function About() {
           </p>
         </motion.div>
 
-        <motion.div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-3">
           <GlassCard delay={0.1}>
-            <motion.div
-              whileHover={{ scale: 1.1, rotate: 5 }}
-              className="mb-4 inline-flex rounded-xl bg-accent-blue/10 p-3 text-accent-blue"
-            >
-              <GraduationCap size={28} />
-            </motion.div>
-            <h3 className="font-display mb-3 text-xl font-semibold text-white">
-              Education
-            </h3>
-            <p className="font-medium text-accent-teal">{about.education.degree}</p>
-            <p className="mt-1 text-gray-400">{about.education.university}</p>
-            <p className="mt-2 text-sm text-gray-500">
-              {about.education.period} · CGPA: {about.education.gpa}
-            </p>
+            <div className="mb-4 inline-flex rounded-xl bg-accent-blue/10 p-3 text-accent-blue">
+              <Scan size={28} />
+            </div>
+            <h3 className="font-display mb-3 text-xl font-semibold text-white">Focus</h3>
+            <ul className="space-y-2 text-sm leading-relaxed text-gray-400">
+              {about.focus.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </GlassCard>
 
           <GlassCard delay={0.2}>
-            <motion.div
-              whileHover={{ scale: 1.1, rotate: 5 }}
-              className="mb-4 inline-flex rounded-xl bg-accent-teal/10 p-3 text-accent-teal"
-            >
-              <Target size={28} />
-            </motion.div>
+            <div className="mb-4 inline-flex rounded-xl bg-accent-teal/10 p-3 text-accent-teal">
+              <Shield size={28} />
+            </div>
             <h3 className="font-display mb-3 text-xl font-semibold text-white">
-              Career Goals
+              Research & Security
             </h3>
-            <p className="leading-relaxed text-gray-400">{about.careerGoals}</p>
+            <p className="text-sm leading-relaxed text-gray-400">
+              Four abstracts at GSTMC-26 cover brain MRI classification, explainable IoT
+              attack detection, phishing URL detection, and a review of CNNs, Vision
+              Transformers, and hybrid models in medical imaging.
+            </p>
           </GlassCard>
 
-          <GlassCard delay={0.3} className="md:col-span-2 lg:col-span-1">
-            <motion.div
-              whileHover={{ scale: 1.1, rotate: 5 }}
-              className="mb-4 inline-flex rounded-xl bg-gradient-to-br from-accent-blue/10 to-accent-teal/10 p-3 text-accent-blue"
-            >
-              <Sparkles size={28} />
-            </motion.div>
+          <GlassCard delay={0.3}>
+            <div className="mb-4 inline-flex rounded-xl bg-accent-blue/10 p-3 text-accent-blue">
+              <Users size={28} />
+            </div>
             <h3 className="font-display mb-4 text-xl font-semibold text-white">
-              Personal Skills
+              Soft skills
             </h3>
             <div className="flex flex-wrap gap-2">
-              {about.personalSkills.map((skill) => (
-                <motion.span
+              {about.softSkills.map((skill) => (
+                <span
                   key={skill}
-                  whileHover={{ scale: 1.05 }}
-                  className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-gray-300 transition-colors hover:border-accent-teal/50 hover:text-accent-teal"
+                  className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-gray-300"
                 >
                   {skill}
-                </motion.span>
+                </span>
               ))}
             </div>
           </GlassCard>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

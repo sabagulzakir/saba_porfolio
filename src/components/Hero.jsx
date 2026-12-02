@@ -41,13 +41,21 @@ export default function Hero() {
             <span className="gradient-text">{personalInfo.fullName}</span>
           </motion.h1>
 
-          <motion.div
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 2.9 }}
-            className="mt-4 text-xl text-gray-400 sm:text-2xl"
+            className="mx-auto mt-4 max-w-xl text-base font-medium leading-relaxed text-gray-300 sm:text-lg lg:mx-0"
           >
-            I&apos;m a{" "}
+            {personalInfo.title}
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 3 }}
+            className="mt-3 text-lg text-gray-400 sm:text-xl"
+          >
             <TypingAnimation words={personalInfo.typingRoles} />
           </motion.div>
 
@@ -112,13 +120,12 @@ export default function Hero() {
           >
             <div className="absolute -inset-4 rounded-full bg-gradient-to-r from-accent-blue to-accent-teal opacity-30 blur-2xl" />
             <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-accent-blue to-accent-teal opacity-60" />
-            <motion.img
-              src={personalInfo.profileImage}
-              alt={personalInfo.fullName}
-              className="relative h-64 w-64 rounded-full object-cover ring-4 ring-charcoal sm:h-80 sm:w-80 lg:h-96 lg:w-96"
-              whileHover={{ scale: 1.03 }}
-              transition={{ duration: 0.3 }}
-            />
+            <div
+              className="relative flex h-64 w-64 items-center justify-center rounded-full bg-charcoal text-5xl font-bold tracking-wide text-white ring-4 ring-charcoal sm:h-80 sm:w-80 sm:text-6xl lg:h-96 lg:w-96"
+              aria-hidden="true"
+            >
+              <span className="gradient-text">{personalInfo.initials}</span>
+            </div>
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ duration: 20, repeat: Infinity, ease: "linear" }}

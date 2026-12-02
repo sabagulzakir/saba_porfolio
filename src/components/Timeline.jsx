@@ -1,95 +1,59 @@
 import { motion } from "framer-motion";
-import { GraduationCap, Award, Users, ExternalLink, BookOpen } from "lucide-react";
-import { timeline } from "../data/portfolio";
+import { Briefcase } from "lucide-react";
+import { experience } from "../data/portfolio";
 import SectionTitle from "./ui/SectionTitle";
-
-const typeConfig = {
-  education: { icon: GraduationCap, color: "text-accent-blue", bg: "bg-accent-blue/10" },
-  certification: { icon: Award, color: "text-accent-teal", bg: "bg-accent-teal/10" },
-  workshop: { icon: Users, color: "text-purple-400", bg: "bg-purple-400/10" },
-  research: { icon: BookOpen, color: "text-accent-teal", bg: "bg-accent-teal/10" },
-};
 
 export default function Timeline() {
   return (
     <section id="experience" className="section-padding bg-charcoal-light/30">
       <div className="container-custom">
-        <SectionTitle subtitle="My journey" title="Experience & Education" />
+        <SectionTitle subtitle="Internships" title="Experience" />
 
         <div className="relative mx-auto max-w-3xl">
-          <motion.div
-            initial={{ height: 0 }}
-            whileInView={{ height: "100%" }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.5, ease: "easeOut" }}
-            className="absolute left-6 top-0 w-0.5 bg-gradient-to-b from-accent-blue via-accent-teal to-accent-blue md:left-1/2 md:-translate-x-px"
-          />
+          <div className="absolute top-0 bottom-0 left-5 w-px bg-gradient-to-b from-accent-blue via-accent-teal to-transparent md:left-6" />
 
-          {timeline.map((item, index) => {
-            const config = typeConfig[item.type] || typeConfig.education;
-            const Icon = config.icon;
-            const isLeft = index % 2 === 0;
-
-            return (
-              <motion.div
+          <div className="space-y-8">
+            {experience.map((item, index) => (
+              <motion.article
                 key={item.id}
-                initial={{ opacity: 0, x: isLeft ? -40 : 40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: index * 0.15 }}
-                className={`relative mb-12 flex items-start gap-6 md:gap-0 ${
-                  isLeft ? "md:flex-row-reverse" : ""
-                }`}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.45, delay: index * 0.08 }}
+                className="relative pl-14 md:pl-16"
               >
-                <div className="hidden w-1/2 md:block" />
-
-                <motion.div
-                  whileHover={{ scale: 1.15 }}
-                  className={`absolute left-6 z-10 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full border-2 border-charcoal ${config.bg} md:left-1/2`}
-                >
-                  <Icon size={20} className={config.color} />
-                </motion.div>
-
-                <div
-                  className={`ml-16 w-full md:ml-0 md:w-1/2 ${
-                    isLeft ? "md:pr-12 md:text-right" : "md:pl-12"
-                  }`}
-                >
-                  <motion.div
-                    whileHover={{ y: -4 }}
-                    className="glass rounded-2xl p-6 transition-shadow hover:shadow-xl hover:shadow-accent-blue/5"
-                  >
-                    <span
-                      className={`inline-block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider ${config.bg} ${config.color}`}
-                    >
-                      {item.type}
-                    </span>
-                    <h3 className="font-display mt-3 text-lg font-semibold text-white">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 text-sm font-medium text-accent-teal">
-                      {item.organization}
-                    </p>
-                    <p className="mt-1 text-xs text-gray-500">{item.period}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-gray-400">
-                      {item.description}
-                    </p>
-                    {item.certificateUrl && (
-                      <a
-                        href={item.certificateUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent-blue transition-colors hover:text-accent-teal"
-                      >
-                        <ExternalLink size={14} />
-                        View Certificate
-                      </a>
-                    )}
-                  </motion.div>
+                <div className="absolute top-6 left-5 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-accent-teal/40 bg-charcoal text-accent-teal md:left-6">
+                  <Briefcase size={18} />
                 </div>
-              </motion.div>
-            );
-          })}
+                <div className="glass rounded-2xl p-6">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-medium uppercase tracking-wider text-gray-500">
+                      {item.period}
+                    </span>
+                    {item.badge && (
+                      <span className="rounded-full bg-accent-teal/15 px-2.5 py-1 text-xs font-semibold text-accent-teal">
+                        {item.badge}
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="font-display mt-2 text-lg font-semibold text-white">
+                    {item.role}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-accent-teal">
+                    {item.organization}
+                  </p>
+                  <ul className="mt-4 space-y-2 text-sm leading-relaxed text-gray-400">
+                    {item.points.map((point) => (
+                      <li key={point} className="flex gap-2">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-blue" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

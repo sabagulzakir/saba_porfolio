@@ -8,10 +8,12 @@ import ParticleBackground from "./components/ParticleBackground";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
-import Skills from "./components/Skills";
 import Research from "./components/Research";
 import Projects from "./components/Projects";
 import Timeline from "./components/Timeline";
+import Leadership from "./components/Leadership";
+import Skills from "./components/Skills";
+import Awards from "./components/Awards";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
@@ -37,10 +39,12 @@ function AppContent() {
       <main>
         <Hero />
         <About />
-        <Skills />
         <Research />
         <Projects />
         <Timeline />
+        <Leadership />
+        <Skills />
+        <Awards />
         <Contact />
       </main>
 
