@@ -10,7 +10,7 @@ export default function ProgressBar({ name, level, delay = 0 }) {
         transition={{ duration: 0.4, delay }}
         className="mb-2 flex items-center justify-between"
       >
-        <span className="font-medium text-gray-200 group-hover:text-accent-teal transition-colors">
+        <span className="pr-3 text-sm font-medium leading-snug text-gray-200 transition-colors group-hover:text-accent-teal">
           {name}
         </span>
         <span className="text-sm font-semibold text-accent-blue">{level}%</span>

@@ -1,15 +1,15 @@
 import { motion } from "framer-motion";
-import { Code2, Database, Brain, Layout } from "lucide-react";
+import { Code2, Brain, BarChart3, Layout } from "lucide-react";
 import { skills } from "../data/portfolio";
 import SectionTitle from "./ui/SectionTitle";
 import GlassCard from "./ui/GlassCard";
 import ProgressBar from "./ui/ProgressBar";
 
 const categoryIcons = {
-  Languages: Code2,
-  Frontend: Layout,
-  Database: Database,
-  AI: Brain,
+  Programming: Code2,
+  "AI & ML": Brain,
+  Data: BarChart3,
+  Development: Layout,
 };
 
 export default function Skills() {

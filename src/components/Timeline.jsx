@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { GraduationCap, Award, Users, ExternalLink } from "lucide-react";
+import { GraduationCap, Award, Users, ExternalLink, BookOpen } from "lucide-react";
 import { timeline } from "../data/portfolio";
 import SectionTitle from "./ui/SectionTitle";
 
@@ -7,6 +7,7 @@ const typeConfig = {
   education: { icon: GraduationCap, color: "text-accent-blue", bg: "bg-accent-blue/10" },
   certification: { icon: Award, color: "text-accent-teal", bg: "bg-accent-teal/10" },
   workshop: { icon: Users, color: "text-purple-400", bg: "bg-purple-400/10" },
+  research: { icon: BookOpen, color: "text-accent-teal", bg: "bg-accent-teal/10" },
 };
 
 export default function Timeline() {

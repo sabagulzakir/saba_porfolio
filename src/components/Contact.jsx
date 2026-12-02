@@ -29,12 +29,17 @@ export default function Contact() {
     const { name, email, subject, message } = formState;
 
     const mailtoUrl = `mailto:${personalInfo.email}?subject=${encodeURIComponent(
-      `[Portfolio Contact] ${subject}`
+      subject
     )}&body=${encodeURIComponent(
-      `Name: ${name}\nReply-To: ${email}\n\nMessage:\n${message}`
+      `Hello Saba,\n\n${message}\n\n— ${name}\n${email}`
     )}`;
 
-    window.location.href = mailtoUrl;
+    const anchor = document.createElement("a");
+    anchor.href = mailtoUrl;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);

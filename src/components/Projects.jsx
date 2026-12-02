@@ -6,6 +6,11 @@ import {
   Database,
   Binary,
   HeartPulse,
+  Scan,
+  Activity,
+  Brain,
+  Heart,
+  Droplets,
 } from "lucide-react";
 import { GitHubIcon } from "./ui/SocialIcons";
 import { projects } from "../data/portfolio";
@@ -18,6 +23,11 @@ const iconMap = {
   database: Database,
   binary: Binary,
   "heart-pulse": HeartPulse,
+  scan: Scan,
+  activity: Activity,
+  brain: Brain,
+  heart: Heart,
+  droplets: Droplets,
 };
 
 export default function Projects() {
