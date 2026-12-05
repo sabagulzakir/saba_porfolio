@@ -2,9 +2,9 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-export default defineConfig(({ command }) => ({
-  // GitHub Pages serves the site at /saba_porfolio/ (the repo name)
-  base: command === 'build' ? '/saba_porfolio/' : '/',
+export default defineConfig({
+  // Root path (Vercel, local). The GitHub Pages workflow sets BASE_PATH=/saba_porfolio/
+  base: process.env.BASE_PATH || '/',
   plugins: [react(), tailwindcss()],
   server: {
     watch: {
@@ -12,4 +12,4 @@ export default defineConfig(({ command }) => ({
       ignored: ['**/*.docx', '**/*.xlsx', '**/*.pptx', '**/~$*'],
     },
   },
-}))
+})

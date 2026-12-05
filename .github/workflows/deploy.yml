@@ -23,6 +23,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          BASE_PATH: /saba_porfolio/
       # SPA fallback so a refresh on any URL still loads the site
       - run: cp dist/index.html dist/404.html
       - uses: peaceiris/actions-gh-pages@v4
