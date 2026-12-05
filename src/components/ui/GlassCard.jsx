@@ -5,6 +5,7 @@ export default function GlassCard({
   className = "",
   hover = true,
   delay = 0,
+  padded = true,
   ...props
 }) {
   return (
@@ -14,7 +15,9 @@ export default function GlassCard({
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5, delay }}
       whileHover={hover ? { y: -6, transition: { duration: 0.25 } } : undefined}
-      className={`glass rounded-2xl p-6 shadow-xl transition-shadow duration-300 ${
+      className={`glass rounded-2xl shadow-xl transition-shadow duration-300 ${
+        padded ? "p-6" : "p-0"
+      } ${
         hover ? "hover:shadow-accent-blue/10 hover:shadow-2xl" : ""
       } ${className}`}
       {...props}

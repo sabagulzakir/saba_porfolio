@@ -1,9 +1,9 @@
-import { Leaf, School } from "lucide-react";
+import { Globe, Leaf, School } from "lucide-react";
 import { leadership } from "../data/portfolio";
 import SectionTitle from "./ui/SectionTitle";
 import GlassCard from "./ui/GlassCard";
 
-const icons = [Leaf, School];
+const icons = { web: Globe, leaf: Leaf, school: School };
 
 export default function Leadership() {
   return (
@@ -11,9 +11,9 @@ export default function Leadership() {
       <div className="container-custom">
         <SectionTitle subtitle="Beyond the lab" title="Leadership & Volunteering" />
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {leadership.map((item, index) => {
-            const Icon = icons[index] || Leaf;
+            const Icon = icons[item.icon] || Leaf;
             return (
               <GlassCard key={item.id} delay={index * 0.08} className="flex flex-col">
                 <div className="mb-4 inline-flex w-fit rounded-xl bg-accent-teal/10 p-3 text-accent-teal">

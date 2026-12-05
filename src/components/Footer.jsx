@@ -1,9 +1,8 @@
 import { motion } from "framer-motion";
-import { GitHubIcon, LinkedInIcon } from "./ui/SocialIcons";
+import { LinkedInIcon } from "./ui/SocialIcons";
 import { personalInfo } from "../data/portfolio";
 
 const socialLinks = [
-  { icon: GitHubIcon, href: personalInfo.social.github, label: "GitHub" },
   { icon: LinkedInIcon, href: personalInfo.social.linkedin, label: "LinkedIn" },
 ];
 

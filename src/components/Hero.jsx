@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "./ui/SocialIcons";
+import { LinkedInIcon } from "./ui/SocialIcons";
 import { personalInfo } from "../data/portfolio";
 import Button from "./ui/Button";
 import TypingAnimation from "./ui/TypingAnimation";
@@ -87,15 +87,6 @@ export default function Hero() {
             className="mt-8 flex items-center justify-center gap-4 lg:justify-start"
           >
             <a
-              href={personalInfo.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-xl p-3 text-gray-400 transition-all hover:bg-white/10 hover:text-accent-blue"
-              aria-label="GitHub"
-            >
-              <GitHubIcon size={22} />
-            </a>
-            <a
               href={personalInfo.social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
@@ -120,12 +111,11 @@ export default function Hero() {
           >
             <div className="absolute -inset-4 rounded-full bg-gradient-to-r from-accent-blue to-accent-teal opacity-30 blur-2xl" />
             <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-accent-blue to-accent-teal opacity-60" />
-            <div
-              className="relative flex h-64 w-64 items-center justify-center rounded-full bg-charcoal text-5xl font-bold tracking-wide text-white ring-4 ring-charcoal sm:h-80 sm:w-80 sm:text-6xl lg:h-96 lg:w-96"
-              aria-hidden="true"
-            >
-              <span className="gradient-text">{personalInfo.initials}</span>
-            </div>
+            <img
+              src={personalInfo.profileImage}
+              alt={personalInfo.fullName}
+              className="relative h-64 w-64 rounded-full object-cover object-[50%_22%] ring-4 ring-charcoal sm:h-80 sm:w-80 lg:h-96 lg:w-96"
+            />
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ duration: 20, repeat: Infinity, ease: "linear" }}

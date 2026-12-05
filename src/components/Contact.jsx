@@ -1,13 +1,12 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Download, Mail, MapPin, Send } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "./ui/SocialIcons";
+import { LinkedInIcon } from "./ui/SocialIcons";
 import { personalInfo } from "../data/portfolio";
 import SectionTitle from "./ui/SectionTitle";
 import GlassCard from "./ui/GlassCard";
 
 const socialLinks = [
-  { icon: GitHubIcon, href: personalInfo.social.github, label: "GitHub" },
   { icon: LinkedInIcon, href: personalInfo.social.linkedin, label: "LinkedIn" },
 ];
 
@@ -120,6 +119,7 @@ export default function Contact() {
 
             <motion.a
               href={personalInfo.resume}
+              download="Saba_Gul_Zakir_CV.docx"
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

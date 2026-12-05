@@ -1,16 +1,16 @@
 export const personalInfo = {
   name: "Saba",
   fullName: "Saba Gul Zakir",
-  title: "AI & Machine Learning Engineer | Medical Imaging | Cybersecurity",
-  typingRoles: ["Medical Imaging", "Cybersecurity", "Machine Learning"],
+  title: "AI & Machine Learning Engineer | Medical Imaging",
+  typingRoles: ["Medical Imaging", "Machine Learning", "Deep Learning"],
   intro:
-    "AI and machine learning student in Rawalpindi, focused on medical imaging and cybersecurity. I published four research abstracts at GSTMC-26, including a 3rd-position paper on explainable IoT cyberattack detection, and completed internships in AI/ML, software quality assurance, and front-end development.",
+    "AI and machine learning student in Rawalpindi, focused on medical imaging. I published research abstracts at GSTMC-26 on brain MRI classification and medical image models, and built applied ML projects during my Ezitech internship.",
   email: "sabagulzakir786@gmail.com",
   location: "Rawalpindi, Pakistan",
-  resume: "/resume.pdf",
-  initials: "SG",
+  // BASE_URL keeps these working when the site is served from a sub-path (GitHub Pages)
+  resume: `${import.meta.env.BASE_URL}CV.docx`,
+  profileImage: `${import.meta.env.BASE_URL}saba.jpeg`,
   social: {
-    github: "https://github.com/sabagulzakir",
     linkedin:
       "https://www.linkedin.com/in/saba-gul-zakir-37a553359?utm_source=share_via&utm_content=profile&utm_medium=member_android",
     email: "mailto:sabagulzakir786@gmail.com",
@@ -18,11 +18,12 @@ export const personalInfo = {
 };
 
 export const about = {
-  bio: "I work on machine learning for medical images and on security problems such as IoT attack detection and phishing URLs. Alongside published research at GSTMC-26, I have built academic and internship projects in classification, object detection, and applied machine learning, and I volunteer in youth and school awareness programs.",
+  bio: "I work on machine learning for medical images, including MRI, chest X-rays, and clinical risk prediction. Alongside published research at GSTMC-26, I have built academic and internship projects in classification, detection, and applied machine learning.",
   focus: [
     "Medical imaging and deep learning",
-    "Cybersecurity and applied machine learning",
+    "Applied machine learning",
     "Research abstracts published at GSTMC-26",
+    "IEEE cabinet member, serving as Web Master",
   ],
   softSkills: [
     "Leadership",
@@ -39,7 +40,7 @@ export const research = [
       "Transfer Learning with ResNet50 for Multi-Class Brain Tumor Classification from MRI Images",
     venue: "GSTMC-26",
     status: "Abstract Published",
-    highlight: null,
+    highlight: "3rd Position",
     summary:
       "Applied an ImageNet-pretrained (frozen) ResNet50 to classify brain MRI scans into 4 classes: glioma, meningioma, pituitary tumor, and no tumor.",
     metrics: [
@@ -54,7 +55,7 @@ export const research = [
       "An Explainable Deep Learning Framework for Multi-Class IoT Cyberattack Detection Using Network Traffic Features",
     venue: "GSTMC-26",
     status: "Abstract Published",
-    highlight: "3rd Position",
+    highlight: null,
     summary:
       "Built a deep neural network (128 → 64 → 32, BatchNorm, Dropout) for 29-class IoT attack detection on a CICIoT2023 subset of 14,164 samples.",
     metrics: [
@@ -65,21 +66,6 @@ export const research = [
   },
   {
     id: 3,
-    title:
-      "Evaluating Machine Learning Models for Phishing URL Detection: An Empirical Study on Lexical URL Features",
-    venue: "GSTMC-26",
-    status: "Abstract Published",
-    highlight: null,
-    summary:
-      "Compared Logistic Regression, Random Forest, and XGBoost on 14 lexical URL features across 2,488 URLs.",
-    metrics: [
-      { label: "Logistic Regression", value: "82%" },
-      { label: "Random Forest", value: "86%" },
-      { label: "XGBoost", value: "82.56%" },
-    ],
-  },
-  {
-    id: 4,
     title:
       "Convolutional Neural Networks, Vision Transformers and Hybrid Models in Medical Image Analysis: A Review",
     venue: "GSTMC-26",
@@ -94,48 +80,69 @@ export const research = [
   },
 ];
 
-const placeholder = "https://github.com/sabagulzakir";
-
 export const projectGroups = [
   {
-    id: "academic",
-    label: "Academic / ML",
+    id: "medical",
+    label: "Medical",
     projects: [
       {
         id: "breast-cancer",
         title: "Breast Cancer Prediction Using Machine Learning",
         description:
-          "Developed ML models using Logistic Regression, Random Forest, and SVM to classify tumors as benign or malignant. Performed data preprocessing, feature selection, and model evaluation to compare performance.",
+          "Classified tumors as benign or malignant using Logistic Regression, Random Forest, and SVM with feature selection.",
         technologies: ["Logistic Regression", "Random Forest", "SVM"],
-        github: placeholder,
-        demo: placeholder,
-        icon: "heart-pulse",
+        image:
+          "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&h=560&q=80",
       },
       {
         id: "diabetes",
         title: "Diabetes Prediction and Risk Factor Analysis",
         description:
-          "Built predictive models using Decision Trees, Random Forest, and Logistic Regression to identify diabetes risk. Analyzed glucose, BMI, age, and blood pressure and their relationship with diabetes.",
+          "Predicted diabetes risk with Decision Trees, Random Forest, and Logistic Regression using glucose, BMI, age, and blood pressure.",
         technologies: ["Decision Trees", "Random Forest", "Logistic Regression"],
-        github: placeholder,
-        demo: placeholder,
-        icon: "activity",
+        image:
+          "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=900&h=560&q=80",
+      },
+      {
+        id: "unet",
+        title: "U-Net Brain Tumor Segmentation",
+        description:
+          "Segmented brain tumor regions from MRI slices using a U-Net model.",
+        technologies: ["U-Net", "MRI"],
+        image:
+          "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=900&h=560&q=80",
+      },
+      {
+        id: "gradcam",
+        title: "Chest X-ray Grad-CAM",
+        description:
+          "Used Grad-CAM on chest X-rays so the regions behind each prediction can be seen.",
+        technologies: ["Grad-CAM", "Chest X-ray"],
+        image:
+          "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=900&h=560&q=80",
+      },
+      {
+        id: "retinopathy",
+        title: "Diabetic Retinopathy Grading",
+        description:
+          "Graded diabetic retinopathy from retinal images with a deep learning model.",
+        technologies: ["Medical Imaging", "Deep Learning"],
+        image:
+          "https://images.unsplash.com/photo-1551884831-bbf3cdc6469e?auto=format&fit=crop&w=900&h=560&q=80",
       },
     ],
   },
   {
-    id: "internship",
-    label: "Internship · Ezitech",
+    id: "ai-ml",
+    label: "AI & Machine Learning",
     projects: [
       {
         id: "yolov5",
         title: "Real-time Object Detection using YOLOv5",
-        description:
-          "Internship project on real-time object detection with YOLOv5.",
+        description: "Real-time object detection built with YOLOv5 during the Ezitech internship.",
         technologies: ["YOLOv5"],
-        github: placeholder,
-        demo: placeholder,
-        icon: "scan",
+        image:
+          "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&h=560&q=80",
       },
       {
         id: "recipe",
@@ -143,85 +150,25 @@ export const projectGroups = [
         description:
           "Desktop assistant that uses AI to help with recipes, built during the Ezitech internship.",
         technologies: ["AI"],
-        github: placeholder,
-        demo: placeholder,
-        icon: "utensils",
-      },
-      {
-        id: "cyber-abuse",
-        title: "Cyber Abuse Detection",
-        description:
-          "Machine learning project focused on detecting cyber abuse, completed at Ezitech.",
-        technologies: ["Cyber Abuse"],
-        github: placeholder,
-        demo: placeholder,
-        icon: "shield",
+        image:
+          "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&h=560&q=80",
       },
       {
         id: "roman-urdu",
         title: "ML for Roman Urdu",
-        description:
-          "Applied machine learning to Roman Urdu as part of the Ezitech internship.",
+        description: "Applied machine learning to Roman Urdu as part of the Ezitech internship.",
         technologies: ["Roman Urdu"],
-        github: placeholder,
-        demo: placeholder,
-        icon: "languages",
+        image:
+          "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&h=560&q=80",
       },
       {
         id: "rice",
         title: "Rice Plant Disease Detection",
         description:
-          "Detection project for rice plant disease, built during the Ezitech internship.",
-        technologies: ["Rice Plant Disease"],
-        github: placeholder,
-        demo: placeholder,
-        icon: "leaf",
-      },
-    ],
-  },
-  {
-    id: "upcoming",
-    label: "Upcoming",
-    projects: [
-      {
-        id: "unet",
-        title: "U-Net Brain Tumor Segmentation",
-        description: "Upcoming project on brain tumor segmentation with U-Net.",
-        technologies: ["U-Net"],
-        github: placeholder,
-        demo: placeholder,
-        icon: "brain",
-        upcoming: true,
-      },
-      {
-        id: "gradcam",
-        title: "Chest X-ray Grad-CAM",
-        description: "Upcoming chest X-ray project using Grad-CAM for visual explanations.",
-        technologies: ["Grad-CAM"],
-        github: placeholder,
-        demo: placeholder,
-        icon: "scan",
-        upcoming: true,
-      },
-      {
-        id: "retinopathy",
-        title: "Diabetic Retinopathy Grading",
-        description: "Upcoming project on grading diabetic retinopathy from retinal images.",
-        technologies: ["Diabetic Retinopathy"],
-        github: placeholder,
-        demo: placeholder,
-        icon: "eye",
-        upcoming: true,
-      },
-      {
-        id: "iot-anomaly",
-        title: "Healthcare IoT Anomaly Detection",
-        description: "Upcoming project on anomaly detection for healthcare IoT data.",
-        technologies: ["Healthcare IoT"],
-        github: placeholder,
-        demo: placeholder,
-        icon: "wifi",
-        upcoming: true,
+          "Detected rice plant disease from images during the Ezitech internship.",
+        technologies: ["Computer Vision"],
+        image:
+          "https://images.unsplash.com/photo-1536304993881-ff8e7eb0c803?auto=format&fit=crop&w=900&h=560&q=80",
       },
     ],
   },
@@ -236,7 +183,7 @@ export const experience = [
     badge: "Very Good",
     points: [
       "Completed a 3-month internship in AI and Machine Learning.",
-      "Built and deployed 5 projects: Real-time Object Detection using YOLOv5, AI-Powered Desktop Recipe Assistant, Cyber Abuse Detection, ML for Roman Urdu, and Rice Plant Disease Detection.",
+      "Built and deployed applied AI and ML projects: Real-time Object Detection using YOLOv5, AI-Powered Desktop Recipe Assistant, ML for Roman Urdu, and Rice Plant Disease Detection.",
       "Recognized for punctuality, strong work ethic, and high-quality work with a Very Good performance rating.",
     ],
   },
@@ -266,8 +213,20 @@ export const experience = [
 
 export const leadership = [
   {
+    id: 0,
+    role: "Web Master, Cabinet Member",
+    organization: "IEEE",
+    icon: "web",
+    points: [
+      "Currently serving on the IEEE cabinet as Web Master, responsible for the website and online presence.",
+      "Keep the website up to date with events, announcements, and team information.",
+      "Work with fellow cabinet members to promote workshops, seminars, and technical events online.",
+    ],
+  },
+  {
     id: 1,
     role: "Thematic Lead (ISA)",
+    icon: "leaf",
     organization: "Green Youth Movement (GYM)",
     points: [
       "Currently serving in a leadership role supporting organizational coordination, team management, and youth engagement activities.",
@@ -279,6 +238,7 @@ export const leadership = [
     id: 2,
     role: "Volunteer, School Training & Awareness",
     organization: "TAYAR Initiative",
+    icon: "school",
     points: [
       "Deliver educational and awareness-based training sessions in schools.",
       "Visit schools to train students and promote awareness through interactive learning activities.",
@@ -307,8 +267,8 @@ export const skillGroups = [
     items: ["MRI classification", "Vision Transformers", "Hybrid CNN-Transformer models"],
   },
   {
-    category: "Cybersecurity & Data",
-    items: ["IoT attack detection", "Phishing detection", "pandas", "NumPy"],
+    category: "Data Science & Analytics",
+    items: ["pandas", "NumPy", "Data preprocessing", "Feature selection", "Model evaluation"],
   },
   {
     category: "Web & QA",
@@ -324,7 +284,7 @@ export const awards = [
   {
     id: 1,
     title: "3rd Position, GSTMC-26",
-    detail: "IoT Cyberattack Detection research",
+    detail: "Brain Tumor Classification from MRI Images research",
   },
   {
     id: 2,

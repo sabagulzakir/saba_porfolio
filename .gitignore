@@ -23,3 +23,7 @@ npm-debug.log*
 
 # OS
 Thumbs.db
+
+# Working copy of the CV (the published one lives in public/)
+/CV.docx
+~$*

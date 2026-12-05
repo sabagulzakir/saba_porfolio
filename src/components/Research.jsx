@@ -9,7 +9,7 @@ export default function Research() {
       <div className="container-custom">
         <SectionTitle subtitle="Published work" title="Research" />
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {research.map((paper, index) => (
             <GlassCard key={paper.id} delay={index * 0.08} className="flex flex-col">
               <div className="mb-4 flex flex-wrap items-center gap-2">

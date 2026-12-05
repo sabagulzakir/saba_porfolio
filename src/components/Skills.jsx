@@ -1,4 +1,4 @@
-import { Brain, Scan, Shield, Code2, Users } from "lucide-react";
+import { BarChart3, Brain, Code2, Scan, Users } from "lucide-react";
 import { skillGroups } from "../data/portfolio";
 import SectionTitle from "./ui/SectionTitle";
 import GlassCard from "./ui/GlassCard";
@@ -6,7 +6,7 @@ import GlassCard from "./ui/GlassCard";
 const icons = {
   "Machine Learning / Deep Learning": Brain,
   "Medical Imaging": Scan,
-  "Cybersecurity & Data": Shield,
+  "Data Science & Analytics": BarChart3,
   "Web & QA": Code2,
   "Soft skills": Users,
 };

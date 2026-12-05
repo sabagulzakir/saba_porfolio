@@ -1,89 +1,36 @@
 import { motion } from "framer-motion";
-import {
-  ExternalLink,
-  HeartPulse,
-  Activity,
-  Scan,
-  Utensils,
-  Shield,
-  Languages,
-  Leaf,
-  Brain,
-  Eye,
-  Wifi,
-} from "lucide-react";
-import { GitHubIcon } from "./ui/SocialIcons";
 import { projectGroups } from "../data/portfolio";
 import SectionTitle from "./ui/SectionTitle";
 import GlassCard from "./ui/GlassCard";
 
-const iconMap = {
-  "heart-pulse": HeartPulse,
-  activity: Activity,
-  scan: Scan,
-  utensils: Utensils,
-  shield: Shield,
-  languages: Languages,
-  leaf: Leaf,
-  brain: Brain,
-  eye: Eye,
-  wifi: Wifi,
-};
-
 function ProjectCard({ project, delay }) {
-  const Icon = iconMap[project.icon] || Activity;
-
   return (
-    <GlassCard delay={delay} className="flex flex-col">
-      <div className="mb-4 flex items-start justify-between gap-3">
-        <div className="rounded-xl bg-accent-teal/10 p-3 text-accent-teal">
-          <Icon size={22} />
+    <GlassCard delay={delay} padded={false} className="flex flex-col overflow-hidden">
+      <div className="relative h-48 overflow-hidden">
+        <motion.img
+          src={project.image}
+          alt=""
+          className="h-full w-full object-cover"
+          whileHover={{ scale: 1.06 }}
+          transition={{ duration: 0.45 }}
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent" />
+      </div>
+      <div className="flex flex-1 flex-col p-6">
+        <h3 className="font-display text-lg font-semibold leading-snug text-white">
+          {project.title}
+        </h3>
+        <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-400">{project.description}</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {project.technologies.map((tech) => (
+            <span
+              key={tech}
+              className="rounded-md bg-accent-blue/10 px-2.5 py-1 text-xs font-medium text-accent-blue"
+            >
+              {tech}
+            </span>
+          ))}
         </div>
-        {project.upcoming && (
-          <span className="rounded-full bg-accent-blue/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent-blue">
-            Upcoming
-          </span>
-        )}
-      </div>
-      <h3 className="font-display text-lg font-semibold leading-snug text-white">
-        {project.title}
-      </h3>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-400">
-        {project.description}
-      </p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {project.technologies.map((tech) => (
-          <span
-            key={tech}
-            className="rounded-md bg-accent-blue/10 px-2.5 py-1 text-xs font-medium text-accent-blue"
-          >
-            {tech}
-          </span>
-        ))}
-      </div>
-      <div className="mt-5 flex gap-3">
-        <motion.a
-          href={project.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-gray-300 transition-colors hover:border-accent-blue hover:text-accent-blue"
-        >
-          <GitHubIcon size={16} />
-          GitHub
-        </motion.a>
-        <motion.a
-          href={project.demo}
-          target="_blank"
-          rel="noopener noreferrer"
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent-blue to-accent-teal px-4 py-2.5 text-sm font-medium text-white"
-        >
-          <ExternalLink size={16} />
-          Demo
-        </motion.a>
       </div>
     </GlassCard>
   );

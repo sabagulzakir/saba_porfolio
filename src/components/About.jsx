@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Scan, Shield, Users } from "lucide-react";
+import { BookOpen, Scan, Users } from "lucide-react";
 import { about } from "../data/portfolio";
 import SectionTitle from "./ui/SectionTitle";
 import GlassCard from "./ui/GlassCard";
@@ -37,15 +37,15 @@ export default function About() {
 
           <GlassCard delay={0.2}>
             <div className="mb-4 inline-flex rounded-xl bg-accent-teal/10 p-3 text-accent-teal">
-              <Shield size={28} />
+              <BookOpen size={28} />
             </div>
             <h3 className="font-display mb-3 text-xl font-semibold text-white">
-              Research & Security
+              Published Research
             </h3>
             <p className="text-sm leading-relaxed text-gray-400">
-              Four abstracts at GSTMC-26 cover brain MRI classification, explainable IoT
-              attack detection, phishing URL detection, and a review of CNNs, Vision
-              Transformers, and hybrid models in medical imaging.
+              Three abstracts published at GSTMC-26 cover brain tumor MRI classification
+              (3rd Position), a review of CNNs, Vision Transformers, and hybrid models in
+              medical imaging, and explainable deep learning for IoT traffic analysis.
             </p>
           </GlassCard>
 
